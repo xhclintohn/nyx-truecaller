@@ -1,0 +1,56 @@
+{
+  "author": "xhclinton",
+  "bin": {
+    "nyx-truecaller": "./dist/esm/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/xhclintohn/nyx-truecaller/issues"
+  },
+  "description": "Simple TypeScript client and CLI for Truecaller phone number lookup",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs",
+      "types": "./dist/esm/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/xhclintohn/nyx-truecaller#readme",
+  "keywords": [
+    "truecaller",
+    "phone",
+    "caller-id",
+    "lookup",
+    "typescript",
+    "cli"
+  ],
+  "license": "MIT",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "name": "nyx-truecaller",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xhclintohn/nyx-truecaller.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node scripts/fix-cjs.mjs",
+    "prepublishOnly": "npm test",
+    "test": "npm run build && node --test test/client.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "type": "module",
+  "types": "./dist/esm/index.d.ts",
+  "version": "1.0.0"
+}
